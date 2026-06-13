@@ -1,0 +1,9 @@
+groq.env
+gemini.env
+data/evaluations/history.json
+backend/.venv/
+tools/PortableGit/
+tools/PortableGit.zip
+__pycache__/
+.pytest_cache/
+*.pyc

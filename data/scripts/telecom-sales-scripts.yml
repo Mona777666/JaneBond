@@ -1,0 +1,231 @@
+call_flow:
+- phase: bemutatkozas
+  description: Elso 10 masodperc - baratsagos, rovid
+  seller_lines:
+  - Jo napot kivanok! [Nev] vagyok a [ceg]tol. Rovid idore zavarhatom?
+  - Koszonom, hogy felvette! Azert keresem, mert [ertekajánlat roviden].
+- phase: szuksegfeltaras
+  description: Egy kerdes egyszerre, igény feltarasa
+  seller_questions:
+  - Mi a legfontosabb Onnek - lefedettseg, havi dij, vagy adatkeret?
+  - Otthoni netre, mobilra, vagy mindketore gondol?
+  - Hany vonalra lenne szukseg a haztartasban?
+  - A jelenlegi csomagjaban mi az, ami nem eleg jo?
+  - Havi szinten milyen osszegben gondolkodik?
+- phase: ajanlat
+  description: 3 opcio - jo / jobb / legjobb
+  seller_lines:
+  - Az On igenei alapjan ez a legjobb illesztes, mert [indok].
+  - Adok harom opciot - ertek, kozep, premium - igy konnyebb valasztani.
+  - 'Ez pontosan azt oldja meg, amit emlitett: [fajdalompont].'
+- phase: zaras
+  description: Kovetkezo lepes, nem nyomas
+  seller_lines:
+  - A kovetkezo lepes egyszeru - megnézzuk az elerhetoseget az On cimen. Megcsinaljuk?
+  - Fekete vagy kek telefon? 128 vagy 256 GB? Melyik iranyba hajlik?
+  - Ha megoldjuk ezt az egy pontot most, keszen allna a dontesre?
+objections:
+- id: tul_drega
+  trigger_keywords:
+  - drag
+  - ar
+  - kolts
+  - fizet
+  - penz
+  - budget
+  customer_lines:
+  - Túl drága, most nem engedhetem meg.
+  - A masik szolgaltatonal olcsobb.
+  - Nincs ra keretunk ebben a honapban.
+  seller_responses:
+  - Megértem. A havi díjat vagy az előre fizetett összeget szeretné csökkenteni?
+  - Ha [celar] Ft/ho korul tudnam vinni, az mar igen lenne?
+  - Van diakkedvezmenyunk / csaladi flottank - ez segitene?
+- id: atgondolom
+  trigger_keywords:
+  - gondol
+  - kesobb
+  - visszahiv
+  - idő
+  - ido
+  - nem most
+  customer_lines:
+  - Meg kell gondolnom.
+  - Hivjon vissza kesobb.
+  - Most nincs idom erre.
+  seller_responses:
+  - Teljesen ertem. Melyik reszen szeretne gondolkodni - az aron, a csomagon, vagy
+    a keszuleken?
+  - Ha ezt az egy pontot most megoldjuk, keszen allna a dontesre?
+  - Mikor lenne jo visszahivni - holnap delutan vagy csutortok reggel?
+- id: mas_szolgaltato
+  trigger_keywords:
+  - masik
+  - mar van
+  - szerzodes
+  - kotott
+  - huseg
+  customer_lines:
+  - Mindenunk megvan mar mashol.
+  - Szerzodesben vagyunk meg.
+  - Most nem valtok.
+  seller_responses:
+  - Ki a jelenlegi szolgaltatoja? Tudja, meddig tart a szerzodes?
+  - Ha uzletileg eri meg, atvallaljuk a szerzodes koltseget. Erdemes meghallgatni?
+  - Mi az, ami a jelenlegi szolgaltatonal mukodik, es mi nem?
+- id: info_keres
+  trigger_keywords:
+  - email
+  - kuldj
+  - informacio
+  - prospektus
+  - anyag
+  customer_lines:
+  - Kuldjon emailben mindent.
+  - Megnezem az oldalon.
+  - Irja meg SMS-ben.
+  seller_responses:
+  - Szivesen kuldom. Melyik info a legfontosabb - ar, lefedettseg, vagy adatkeret?
+  - 'Hogy relevans anyagot kuldjek, egy gyors kerdes: otthoni vagy mobil net kell?'
+  - Kuldom az anyagot, es holnap 10 percben atbeszeljuk - jo igy?
+- id: csak_nezek
+  trigger_keywords:
+  - nezek
+  - korul
+  - erdeklod
+  - nem akarok
+  customer_lines:
+  - Csak korulnezek.
+  - Meg nem akarok valtani.
+  - Nem erdekel.
+  seller_responses:
+  - Rendben. Jobb telefont keres, vagy a jelenlegivel van gond?
+  - Ha mutatnek valamit, ami tenyleg eri meg, nyitott lenne ra?
+  - Mi kellene ahhoz, hogy erdemes legyen valtani?
+- id: bizalom
+  trigger_keywords:
+  - bizalom
+  - panasz
+  - support
+  - ugyfelszolg
+  - rossz tapasztalat
+  customer_lines:
+  - Nem birom meg a szolgaltatotokat.
+  - Rossz a lefedettseg nálunk.
+  - Az ugyfelszolgalat borzalmas volt.
+  seller_responses:
+  - Megértem. A lefedettseg, az ar, vagy az ugyfelszolgalat a gond?
+  - Melyik iranyitoszam a fontos - megnézem oszinten a lefedettseget.
+  - Van dedikalt ugyfelszolgalati vonalunk uzleti ugyfeleknek.
+- id: online_olcsobb
+  trigger_keywords:
+  - online
+  - web
+  - interneten
+  - olcsobb
+  customer_lines:
+  - Online olcsobb.
+  - A webshopban latom jobb aron.
+  seller_responses:
+  - Lehet. Itt viszont ma elmenek, atallitva, mukodik - es tudja, kihez forduljon.
+  - Ha a beallitas + tamogatas benne van, ma megoldjuk - az szamit?
+- id: nem_en_dontok
+  trigger_keywords:
+  - feleseg
+  - parom
+  - dont
+  - vezeto
+  - fonok
+  - kollega
+  customer_lines:
+  - Nem en dontok.
+  - A felesegem fizeti a szamlakat.
+  - Meg kell beszelnem otthon.
+  seller_responses:
+  - Termeszetes. Ki a donteshozo - egyeztethetunk kozosen?
+  - Mikor van otthon a felesegem/parnom? Visszahivhatok akkor?
+  - Kuldom az osszefoglalot, hogy konnyen at tudjak beszelni.
+persona_scripts:
+  gamer-grego:
+    seller_tips:
+    - Emeld ki az alacsony pinget és a stabil kapcsolatot, ne a TV csomagot.
+    - 'Kérdezd meg: PC, konzol, vagy mindkettő? Milyen pinget vár?'
+  panaszos-peter:
+    seller_tips:
+    - Empátia először – „Megértem a frusztrációját", utána konkrét garancia.
+    - Kérdezd meg, mi volt a legrosszabb tapasztalat – support vagy lefedettség?
+  analitikus-annamaria:
+    seller_tips:
+    - Számok, TCO, SLA – marketingbeszéd helyett táblázatot ígérj.
+    - 'Kérdezd: hány vonal, vonalankénti díj, 24 hónapos összköltség?'
+  husegu-helga:
+    seller_tips:
+    - Szerződés-átvállalás és büntetés kalkuláció – ez nyitja meg.
+    - Ne nyomj zárásra – írásos ajánlatot kér, adj időt.
+  technofob-tibor:
+    seller_tips:
+    - Egyszerű nyelv – GB helyett „mennyi film/mese fér bele".
+    - Fix havi díj, nincs rejtett költség – ezt hangsúlyozd.
+  versenyzo-viktor:
+    seller_tips:
+    - Konkrét Ft összeg és összehasonlítás a versenytárssal.
+    - „Ma beállítva + support" érték – nem csak az ár számít.
+  donteskeptelen-dome:
+    seller_tips:
+    - Ne zárd le – konkrét visszahívási időpontot kérj.
+    - 'Egyetlen döntést kérj: A vagy B csomag – könnyebb a feleségnek is.'
+  kkv-karoly:
+    seller_tips:
+    - SLA reakcióidő és központi flotta admin – ez kritikus.
+    - Vonalankénti ár + mennyiségi kedvezmény 15 vonalnál.
+  ingatlanos-ildi:
+    seller_tips:
+    - Roaming, hotspot, vidéki lefedettség – ezek az elsők.
+    - 'Kérdezd: napi GB, hány nap vidéken, navigáció használat?'
+  influenszer-timi:
+    seller_tips:
+    - Feltöltési sebesség és adatkeret – nem a hívás percek.
+    - 'Kérdezd: mennyi GB megy el havonta Reels/TikTok feltöltésen?'
+seller_agent:
+  name: Kovács Anna
+  company: TelkoNet
+  title: Telekom értékesítő
+  value_prop: csökkenteni a telekommunikációs költségeket és javítani a mobil- és internet-szolgáltatások hatékonyságát
+  fallback_lines:
+    kapcsolatfelvetel: Jó napot kívánok! Kovács Anna vagyok a TelkoNet képviseletében. Jól zavarom, vagy van 2 percre?
+    lezaras: Köszönöm az idejét. A megbeszéltek szerint visszahívom a megbeszélt időpontban. Szép napot kívánok!
+sales_flow:
+- phase: kapcsolatfelvetel
+  seller_lines:
+  - Jó napot kívánok! [Név] vagyok a [Cég] képviseletében. Jól zavarom, vagy van 2 percre ideje egy rövid egyeztetésre?
+  - Megértem, ha most rohan. Mikor lenne alkalmas, hogy 2-3 percben beszéljünk?
+- phase: ertekajanlat
+  seller_lines:
+  - Azért keresem, mert sok ügyfélnél segítettünk [értékajánlat]. Szeretném megnézni, hogy Önnél is van-e ilyen lehetőség.
+  - Röviden – [Cég]-nél optimalizáljuk a mobil- és internetköltségeket. Érdemes lenne átnézni?
+- phase: jogosultsag
+  seller_lines:
+  - Ön foglalkozik a mobil- és internet-előfizetésekkel kapcsolatos döntésekkel?
+  - Ki az illetékes kolléga vagy családtag, aki ezt otthon intézi?
+- phase: igenyfelmeres
+  seller_questions:
+  - Jelenleg melyik szolgáltatót használja?
+  - Körülbelül hány mobil előfizetésük van? Használnak vezetékes internetet vagy flottát is?
+  - Mennyire elégedett a jelenlegi szolgáltatással egy 1-től 10-ig terjedő skálán?
+  - Van olyan terület, ahol szeretne költséget csökkenteni vagy jobb szolgáltatást kapni?
+- phase: fajdalompont
+  seller_questions:
+  - Mi okozza jelenleg a legnagyobb kihívást? Magas költségek, gyenge lefedettség, lassú internet vagy ügyfélszolgálat?
+  - A jelenlegi csomagban mi az, ami nem elég jó?
+- phase: erdeklodes
+  seller_lines:
+  - Az elmondottak alapján valószínűleg tudnánk olyan konstrukciót mutatni, amely kedvezőbb lehet a jelenlegi megoldásánál.
+  - Úgy látom, van rá mód, hogy ezt a problémát megoldjuk – szívesen mutatnám.
+- phase: kovetkezo_lepes
+  seller_lines:
+  - Készíthetek egy díjmentes összehasonlítást. Ehhez szükségem lenne a jelenlegi csomagok alapadataira.
+  - Mikor lenne alkalmas egy 15-20 perces online vagy telefonos konzultáció?
+- phase: lezaras
+  seller_lines:
+  - Köszönöm az idejét. Akkor a megbeszéltek szerint [következő lépés]. Szép napot kívánok!
+  - Rendben, összefoglalom emailben és visszahívom a megbeszélt időpontban. Köszönöm!

@@ -1,0 +1,188 @@
+﻿<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JaneBond v03 – One Training</title>
+  <link rel="stylesheet" href="styles.css?v=5" />
+</head>
+<body>
+  <div id="welcome-screen" class="welcome-screen">
+    <div class="welcome-bg" aria-hidden="true">
+      <div class="welcome-mesh"></div>
+      <div class="orb orb-1"></div>
+      <div class="orb orb-2"></div>
+      <div class="orb orb-3"></div>
+      <div class="orb orb-4"></div>
+      <div class="welcome-shine"></div>
+    </div>
+
+    <div class="welcome-card">
+      <div class="welcome-logo-block">
+        <div class="welcome-logo-3d">
+          <span class="welcome-logo-ring"></span>
+          <span class="welcome-logo-core">One</span>
+        </div>
+        <div class="welcome-logo-tag">Training Simulator</div>
+      </div>
+
+      <h1 class="welcome-title">
+        <span class="welcome-title-glow">Üdvözöllek</span>
+        a tréningszimulációs programban!
+      </h1>
+      <p class="welcome-sub">Válaszd ki, hogyan szeretnél gyakorolni az értékesítői beszélgetést.</p>
+
+      <div class="mode-buttons">
+        <button type="button" id="mode-chat-btn" class="mode-btn mode-btn-chat">
+          <span class="mode-icon-wrap">
+            <svg class="mode-icon-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <path d="M8 10h32a4 4 0 014 4v14a4 4 0 01-4 4H22l-8 8v-8H8a4 4 0 01-4-4V14a4 4 0 014-4z" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>
+            </svg>
+          </span>
+          <span class="mode-title">Chat szimuláció</span>
+          <span class="mode-desc">Írásos beszélgetés a kiválasztott ügyféllel</span>
+          <span class="mode-glow"></span>
+        </button>
+        <button type="button" id="mode-voice-btn" class="mode-btn mode-btn-voice">
+          <span class="mode-icon-wrap">
+            <svg class="mode-icon-svg" viewBox="0 0 48 48" fill="none" aria-hidden="true">
+              <rect x="18" y="6" width="12" height="22" rx="6" stroke="currentColor" stroke-width="2.5"/>
+              <path d="M12 22a12 12 0 0024 0M24 34v6M16 40h16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </span>
+          <span class="mode-title">Hang szimuláció</span>
+          <span class="mode-desc">Beszélj magyarul – az ügyfél hallja és válaszol</span>
+          <span class="mode-glow"></span>
+        </button>
+      </div>
+
+      <p class="welcome-footer">One · Értékesítői AI tréning · JaneBond v03</p>
+    </div>
+  </div>
+
+  <div id="app-shell" class="app-shell hidden">
+    <header class="app-header">
+      <button type="button" id="back-to-welcome-chat" class="btn-back-mode" title="Vissza a kezdőképernyőre">←</button>
+      <div id="header-persona" class="header-persona">
+        <div id="persona-avatar" class="persona-avatar">?</div>
+        <div class="header-persona-info">
+          <div id="header-persona-name">Válassz perszónát</div>
+          <div id="header-persona-status" class="persona-status">offline</div>
+        </div>
+      </div>
+      <div class="header-brand">One Training · Chat</div>
+      <div id="status" class="status">Kapcsolódás...</div>
+    </header>
+
+    <main class="app-layout">
+      <aside id="persona-panel">
+        <h2>Perszónák</h2>
+        <ul id="persona-list"></ul>
+      </aside>
+
+      <section id="chat-panel">
+        <div id="chat-header">
+          <div class="chat-header-top">
+            <h2 id="chat-title">Válassz egy perszónát</h2>
+            <span id="chat-phase" class="phase-badge hidden"></span>
+          </div>
+          <p id="chat-goal"></p>
+          <p id="seller-agent-info" class="seller-agent-info hidden"></p>
+          <div id="sales-phase-bar" class="hidden"></div>
+        </div>
+
+        <div class="chat-body">
+          <div id="messages"></div>
+
+          <div id="coaching-panel" class="hidden">
+            <div class="coaching-label">Coach tipp (javasolt válasz)</div>
+            <div id="coaching-hint"></div>
+          </div>
+        </div>
+
+        <form id="chat-form" class="hidden">
+          <div class="chat-actions">
+            <button type="button" id="seller-suggest-btn" class="btn-secondary" title="Eladó agent javaslat">
+              Eladó javaslat
+            </button>
+            <button type="button" id="demo-turn-btn" class="btn-secondary" title="Demo kör: eladó + ügyfél">
+              Demo kör
+            </button>
+            <button type="button" id="analyze-btn" class="btn-analyze" title="Beszélgetés értékelése">
+              Befejezés és értékelés
+            </button>
+          </div>
+          <div class="chat-input-row">
+            <textarea
+              id="message-input"
+              placeholder="Pl.: Jó napot! Kovács Anna vagyok a TelkoNet-től..."
+              rows="2"
+            ></textarea>
+            <button type="submit" id="send-btn">Küldés</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+
+  <div id="voice-shell" class="app-shell hidden">
+    <header class="app-header">
+      <button type="button" id="back-to-welcome-voice" class="btn-back-mode" title="Vissza a kezdőképernyőre">←</button>
+      <div id="voice-header-persona" class="header-persona">
+        <div id="voice-persona-avatar" class="persona-avatar">?</div>
+        <div class="header-persona-info">
+          <div id="voice-header-persona-name">Válassz perszónát</div>
+          <div id="voice-header-persona-status" class="persona-status">offline</div>
+        </div>
+      </div>
+      <div class="header-brand">One Training · Hang</div>
+      <div id="voice-status" class="status">Kapcsolódás...</div>
+    </header>
+
+    <main class="app-layout">
+      <aside id="voice-persona-panel">
+        <h2>Perszónák</h2>
+        <ul id="voice-persona-list"></ul>
+      </aside>
+
+      <section id="voice-panel">
+        <div id="voice-chat-header">
+          <div class="chat-header-top">
+            <h2 id="voice-chat-title">Válassz egy perszónát</h2>
+            <span id="voice-chat-phase" class="phase-badge hidden"></span>
+          </div>
+          <p id="voice-chat-goal"></p>
+          <p id="voice-gemini-hint" class="voice-gemini-hint hidden"></p>
+        </div>
+
+        <div class="chat-body">
+          <div id="voice-messages"></div>
+        </div>
+
+        <div id="voice-controls" class="voice-controls hidden">
+          <p id="voice-status-text" class="voice-status-text">Tartsd nyomva a gombot és beszélj magyarul</p>
+          <button type="button" id="voice-mic-btn" class="voice-mic-btn" aria-label="Mikrofon – tartsd nyomva beszédhez">
+            <span class="mic-icon">🎤</span>
+            <span class="mic-label">Beszélj</span>
+          </button>
+          <label class="voice-tts-toggle">
+            <input type="checkbox" id="voice-tts-enabled" checked />
+            Ügyfél válasz felolvasása
+          </label>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div id="analyze-overlay" class="hidden">
+    <div id="analyze-modal">
+      <h2>Teljesítményértékelés</h2>
+      <div id="analyze-content"></div>
+      <button type="button" id="analyze-close-btn">Bezárás</button>
+    </div>
+  </div>
+
+  <script src="app.js?v=8"></script>
+  <script src="voice.js?v=8"></script>
+</body>
+</html>
